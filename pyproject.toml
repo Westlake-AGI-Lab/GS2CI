@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools==81.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gs2ci"
+version = "0.2.0"
+description = "Gaussian Splatting reconstruction from snapshot compressive imaging"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+license = {file = "LICENSE"}
+dependencies = [
+    "nerfstudio==1.1.5",
+    "matplotlib==3.10.0",
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84",
+    "Pillow==11.1.0",
+    "pycolmap==3.10.0",
+    "pypose==0.7.2",
+    "pytorch-msssim==1.0.0",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.1",
+    "setuptools==81.0.0",
+    "torchmetrics==1.6.1",
+]
+
+[project.optional-dependencies]
+fine = [
+    "diffusers==0.26.0",
+    "einops==0.8.0",
+    "huggingface-hub==0.25.1",
+    "peft==0.9.0",
+    "transformers==4.38.0",
+]
+eval = [
+    "lpips==0.1.4",
+    "scikit-image==0.19.3",
+]
+
+[project.entry-points.'nerfstudio.dataparser_configs']
+deblur-nerf-data = "gs2ci.gs2ci_config_dataparser:DeblurNerfDataParser"
+
+[project.entry-points.'nerfstudio.method_configs']
+gs2ci = "gs2ci.gs2ci_config_method:gs2ci"
+
+[tool.setuptools]
+packages = ["gs2ci"]
+
+[tool.black]
+line-length = 120
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+"gs2ci/pipeline_difix.py" = ["F401"]

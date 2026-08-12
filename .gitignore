@@ -1,0 +1,51 @@
+# Public release manifest: deny every root entry by default.
+/*
+
+# Repository metadata, documentation, packaging, and licenses.
+!/.gitignore
+!/README.md
+!/LICENSE
+!/LICENSES/
+!/LICENSES/**
+!/THIRD_PARTY_NOTICES
+!/pyproject.toml
+!/requirements.txt
+
+# The only approved public visual asset.
+!/assets/
+/assets/*
+!/assets/teaser.jpg
+
+# Public package source. The package is intentionally flat.
+!/gs2ci/
+/gs2ci/*
+!/gs2ci/__init__.py
+!/gs2ci/deblur_nerf_dataparser.py
+!/gs2ci/difix3d_processor.py
+!/gs2ci/gs2ci_camera_optimizer.py
+!/gs2ci/gs2ci_colmap_dataparser.py
+!/gs2ci/gs2ci_config_dataparser.py
+!/gs2ci/gs2ci_config_method.py
+!/gs2ci/gs2ci_model.py
+!/gs2ci/gs2ci_strategy.py
+!/gs2ci/gs2ci_viewer.py
+!/gs2ci/image_restoration_dataloader.py
+!/gs2ci/image_restoration_full_image_datamanager.py
+!/gs2ci/image_restoration_pipeline.py
+!/gs2ci/image_restoration_trainer.py
+!/gs2ci/pection_loss.py
+!/gs2ci/pipeline_difix.py
+!/gs2ci/sci_dataset.py
+!/gs2ci/sci_initialization.py
+
+# Approved public command-line scripts.
+!/scripts/
+/scripts/*
+!/scripts/evaluate.py
+!/scripts/export_vggt_feedforward.py
+!/scripts/prepare_sci_data.py
+!/scripts/run_vggt.py
+!/scripts/run_vggt_ba.py
+!/scripts/run_vggt_fallback_ba.py
+!/scripts/train_gs2ci.py
+!/scripts/vggt_query_budget.py

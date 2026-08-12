@@ -1,0 +1,52 @@
+GS2CI Third-Party Notices
+=========================
+
+GS2CI includes or adapts the following third-party software. These notices do
+not replace the license terms that apply to each component.
+
+VGGT
+----
+
+Files: scripts/run_vggt_ba.py, scripts/run_vggt_fallback_ba.py,
+scripts/export_vggt_feedforward.py
+Source repository: https://github.com/facebookresearch/vggt
+Pinned source: https://github.com/facebookresearch/vggt/tree/44b3afbd1869d8bde4894dd8ea1e293112dd5eba
+Pinned commit: 44b3afbd1869d8bde4894dd8ea1e293112dd5eba
+
+The two tracking launchers are modified and adapted implementations of VGGT's
+COLMAP demonstration and tracking pipeline. They add GS2CI-specific query
+budgets, candidate capture, cyclic-anchor fallback handling, validation, and
+provenance reporting. The feed-forward exporter uses VGGT's model,
+crop-preprocessing, pose-decoding, depth, and geometry APIs to create a COLMAP
+initialization.
+
+VGGT is Copyright (c) Meta Platforms, Inc. and affiliates. VGGT source code,
+model weights, and derivatives are subject to Meta's VGGT License and
+Acceptable Use Policy, reproduced verbatim in LICENSES/VGGT.txt. Those terms
+apply to these components and are not replaced by GS2CI's Apache-2.0 license.
+VGGT model weights are not included in this repository.
+
+DiFix3D+
+--------
+
+File: gs2ci/pipeline_difix.py
+Source: https://github.com/nv-tlabs/Difix3D/blob/c76edc595586e16732c91ddee82f3a6d83a8a9cc/src/pipeline_difix.py
+
+This file is an unmodified copy of the cited upstream file. It retains the
+upstream Hugging Face copyright and Apache-2.0 header. NVIDIA distributes the
+DiFix3D+ code and model under the terms collected in
+LICENSES/DIFIX3D-NVIDIA.txt; in particular, the NVIDIA License limits use to
+non-commercial research or evaluation. Those terms apply to this component and
+are not replaced by GS2CI's Apache-2.0 license. Model weights are not included
+in this repository and remain subject to their upstream terms.
+
+CoherentGS
+----------
+
+File: gs2ci/difix3d_processor.py
+Source: https://github.com/PotatoBigRoom/CoherentGS/blob/268e77aad7195b1382292b154b12c11754fc8df3/simple_deblur_difix.py
+
+This file adapts CoherentGS's DiFix3D integration by extracting the processor,
+removing SACN quality scoring and training-loop code, and adding GS2CI-specific
+tensor handling, deterministic seeding, and dependency compatibility. The
+adapted portions are distributed under Apache-2.0; see LICENSE.
